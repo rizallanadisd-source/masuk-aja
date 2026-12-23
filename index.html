@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Teka-teki gabut</title>
+<meta name="claude:search" content="Permainan teka-teki singkat berbahasa Indonesia dengan tiga soal tingkat medium. Jawaban salah membuat pemain mengulang dari awal. Jika semua benar, muncul halaman kejutan.">
+<style>
+:root{--bg:#e8eefc;--ink:#172554;--card:#fff;--line:#172554;--err:#b91c1c;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111a33;--ink:#e8eefc;--card:#1c2848;--line:#8ea6e8;--err:#fca5a5;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111a33;--ink:#e8eefc;--card:#1c2848;--line:#8ea6e8;--err:#fca5a5;color-scheme:dark}
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:18px/1.5 system-ui,sans-serif;display:flex;align-items:center;justify-content:center}
+main{width:100%;max-width:440px;padding:24px}
+h1{font-size:1.25rem;margin:0 0 24px}
+button{display:block;width:100%;margin-top:12px;padding:14px;font:inherit;text-align:left;color:inherit;background:var(--card);border:2px solid var(--line);border-radius:10px;cursor:pointer}
+.err{color:var(--err);font-weight:600}
+.done{text-align:center;font-size:1.4rem;max-width:none}
+</style>
+</head>
+<body>
+<main id="app" aria-live="polite"></main>
+<script>
+const soal=[
+ ["Petani punya 17 domba. Semua mati kecuali 9. Berapa domba yang masih hidup?",["8","9","17","0"],1],
+ ["5 mesin membuat 5 kue dalam 5 menit. Berapa menit 100 mesin membuat 100 kue?",["100 menit","20 menit","5 menit","1 menit"],2],
+ ["Angka berikutnya: 2, 6, 12, 20, 30, …",["36","40","44","42"],3]
+];
+const app=document.getElementById("app");
+let i=0;
+function el(tag,text){const e=document.createElement(tag);e.textContent=text;app.append(e);return e}
+function tanya(){
+ app.innerHTML="";
+ el("h1","Teka-teki "+(i+1)+" dari "+soal.length);
+ const [q,opsi,benar]=soal[i];
+ el("p",q);
+ opsi.forEach((o,n)=>el("button",o).onclick=()=>{
+  if(n!==benar)return gagal();
+  i++; i<soal.length?tanya():menang();
+ });
+}
+function gagal(){
+ app.innerHTML="";
+ el("h1","Salah!").className="err";
+ el("p","Ulangi lagi dari teka-teki pertama.");
+ el("button","Ulangi").onclick=()=>{i=0;tanya()};
+}
+function menang(){
+ app.innerHTML="";
+ app.className="done";
+ el("p","gabut banget sampe teka teki nya selesai");
+}
+tanya();
+</script>
+</body>
+</html>
